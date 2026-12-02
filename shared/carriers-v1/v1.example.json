@@ -1,0 +1,43 @@
+{
+  "_note": "Invented data only: no real carrier, plate, person or position. GET /v1/me and GET /v1/vehicles as the Route Planner receives them.",
+  "me": { "email": "tm1@example.com", "known": true, "mapMode": "all" },
+  "vehicles": {
+    "asOf": "2026-12-02T10:00:00.000Z",
+    "vehicles": [
+      {
+        "id": 101,
+        "status": "active",
+        "plate": "XX01TST (MEGA)",
+        "plateCountry": "ZZ",
+        "carrier": { "id": 7, "name": "Example Carrier SRL" },
+        "watched": true,
+        "watchUntil": null,
+        "position": {
+          "at": "2026-12-02T09:57:00+00:00",
+          "lat": 48.21,
+          "lng": 16.37,
+          "speedKmh": 68,
+          "heading": 270,
+          "ignition": true,
+          "sourceId": 3,
+          "ageMinutes": 3,
+          "moving": true
+        },
+        "sources": [{ "id": 3, "kind": "api", "provider": "demo", "status": "active", "validUntil": null }],
+        "profile": null
+      },
+      {
+        "id": 102,
+        "status": "active",
+        "plate": "XX02TST",
+        "plateCountry": "ZZ",
+        "carrier": { "id": 7, "name": "Example Carrier SRL" },
+        "watched": false,
+        "watchUntil": null,
+        "position": null,
+        "sources": [{ "id": 3, "kind": "api", "provider": "demo", "status": "active", "validUntil": null }],
+        "profile": null
+      }
+    ]
+  }
+}
