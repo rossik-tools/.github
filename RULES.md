@@ -1,7 +1,7 @@
 # Rossik Tools - Organization Working Rules
 
-> Applies to EVERY repo in github.com/rossik-tools. Changes to this document only via PR, approved by the other developer (section 2, rule 3).
-> Status: 2026-11-27, Version 1.5
+> Applies to EVERY repo in github.com/rossik-tools. Changes to this document only via PR approved by Filip.
+> Status: 2026-12-02, Version 1.6
 
 ## 0. Guiding principle
 
@@ -115,12 +115,14 @@ A task is done when ALL of this holds - otherwise it is "in progress":
 | Working on your own branch | nothing - full speed |
 | Merge to main | PR. Approval of a second person for database, access control and deploy changes (section 2, rule 3) |
 | Deploy / publish / DNS change | GO of either developer |
-| New domain, new service, new cost | GO of either developer |
-| Permission changes (GitHub, Supabase, Cloudflare, Access) | GO of either developer |
-| Deleting data or infrastructure | GO of either developer, given explicitly |
+| New domain, new service, new cost | Filip's GO |
+| Permission changes (GitHub, Supabase, Cloudflare, Access) | Filip's GO |
+| Deleting data or infrastructure | Filip's GO, given explicitly |
 
-Either developer can give these GOs. Nobody waits for the other person, unless the two agreed on
-it beforehand for a specific step and recorded it in the repo's AGENTS.md (section 2, rule 9).
+Deploys, publishing and DNS: either developer can give the GO, and nobody waits for the other person,
+unless the two agreed on it beforehand for a specific step and recorded it in the repo's AGENTS.md
+(section 2, rule 9). New domains, services and costs, permission changes, deletions and changes to
+this document need Filip's GO (decided by Filip on 2026-12-02, version 1.6).
 
 ## 5. Security - minimum standard for every PR touching the database
 
@@ -139,8 +141,9 @@ it beforehand for a specific step and recorded it in the repo's AGENTS.md (secti
 | Bogdan | Developer. Works on branch `bogdan` |
 | Module owner | named per repo (in its README). Responsible for quality and DB state of the module |
 
-Both developers have the same rights: approvals, merges, permissions, infrastructure and secrets,
-in every repo. Where only one account can do something (for example a Databricks workspace admin
+Both developers have the same rights in day-to-day work: approvals, merges, deploys and secrets,
+in every repo. New domains, services and costs, permission changes, deletions and changes to this
+document need Filip's GO (section 4). Where only one account can do something (for example a Databricks workspace admin
 creating a service principal), that is a property of the account, not a rule about the person.
 
 Access for anyone else is granted per repo, never wholesale. New members start with read access.
