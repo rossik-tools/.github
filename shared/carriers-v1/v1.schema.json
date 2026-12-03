@@ -1,0 +1,99 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/rossik-tools/.github/shared/carriers-v1/v1.schema.json",
+  "title": "carriers /v1 (stage 1)",
+  "description": "Responses of the carriers API for the Route Planner. /v1 only grows: new optional fields may appear, nothing is removed or changed in meaning. Times are ISO 8601 with offset.",
+  "$defs": {
+    "error": {
+      "type": "object",
+      "required": ["error"],
+      "additionalProperties": false,
+      "properties": {
+        "error": {
+          "enum": ["unauthorized", "forbidden", "not_found", "method_not_allowed", "bad_request", "bad_json", "too_large", "bad_until", "bad_mode", "unavailable"]
+        }
+      }
+    },
+    "me": {
+      "type": "object",
+      "required": ["email", "known", "mapMode"],
+      "additionalProperties": false,
+      "properties": {
+        "email": { "type": "string" },
+        "known": { "type": "boolean", "description": "false: the person is not registered in carriers and sees no trucks" },
+        "mapMode": { "enum": ["all", "watched"], "description": "all: every allowed truck on the map; watched: only the selected ones" }
+      }
+    },
+    "position": {
+      "type": "object",
+      "required": ["at", "lat", "lng", "speedKmh", "heading", "ignition", "sourceId", "ageMinutes", "moving"],
+      "additionalProperties": false,
+      "properties": {
+        "at": { "type": "string", "description": "time of the fix" },
+        "lat": { "type": "number", "minimum": -90, "maximum": 90 },
+        "lng": { "type": "number", "minimum": -180, "maximum": 180 },
+        "speedKmh": { "type": ["number", "null"] },
+        "heading": { "type": ["integer", "null"], "minimum": 0, "maximum": 360 },
+        "ignition": { "type": ["boolean", "null"] },
+        "sourceId": { "type": "integer" },
+        "ageMinutes": { "type": ["integer", "null"], "minimum": 0, "description": "whole minutes between the fix and asOf" },
+        "moving": { "type": ["boolean", "null"], "description": "speed at least 5 km/h; null without a speed" }
+      }
+    },
+    "source": {
+      "type": "object",
+      "required": ["id", "kind", "provider", "status", "validUntil"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "integer" },
+        "kind": { "enum": ["api", "link"] },
+        "provider": { "type": "string" },
+        "status": { "enum": ["pending", "active", "expiring", "expired", "failing", "paused", "revoked", "quarantine"] },
+        "validUntil": { "type": ["string", "null"] }
+      }
+    },
+    "vehicle": {
+      "type": "object",
+      "required": ["id", "status", "plate", "plateCountry", "carrier", "watched", "watchUntil", "position", "sources", "profile"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "integer", "description": "carriers' own truck id, stable across providers" },
+        "status": { "enum": ["unconfirmed", "active", "retired"] },
+        "plate": { "type": ["string", "null"], "description": "display form, may carry the provider's suffix" },
+        "plateCountry": { "type": ["string", "null"], "description": "ISO 3166 alpha-2, ZZ when unknown" },
+        "carrier": {
+          "oneOf": [
+            { "type": "null" },
+            { "type": "object", "required": ["id", "name"], "additionalProperties": false,
+              "properties": { "id": { "type": "integer" }, "name": { "type": "string" } } }
+          ]
+        },
+        "watched": { "type": "boolean" },
+        "watchUntil": { "type": ["string", "null"] },
+        "position": { "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/position" }] },
+        "sources": { "oneOf": [{ "type": "null" }, { "type": "array", "items": { "$ref": "#/$defs/source" } }] },
+        "profile": { "type": ["object", "null"], "description": "vehicle data for routing; null in stage 1, its shape is agreed when the Route Planner needs it (B-34)" }
+      }
+    },
+    "vehicles": {
+      "type": "object",
+      "required": ["asOf", "vehicles"],
+      "additionalProperties": false,
+      "properties": {
+        "asOf": { "type": "string" },
+        "vehicles": { "type": "array", "items": { "$ref": "#/$defs/vehicle" } }
+      }
+    },
+    "watchRequest": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": { "until": { "type": ["string", "null"], "description": "optional end, within the next 366 days" } }
+    },
+    "settingsRequest": {
+      "type": "object",
+      "required": ["mapMode"],
+      "additionalProperties": true,
+      "properties": { "mapMode": { "enum": ["all", "watched"] } }
+    }
+  }
+}
