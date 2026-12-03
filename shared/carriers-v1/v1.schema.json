@@ -61,6 +61,7 @@
         "status": { "enum": ["unconfirmed", "active", "retired"] },
         "plate": { "type": ["string", "null"], "description": "display form, may carry the provider's suffix" },
         "plateCountry": { "type": ["string", "null"], "description": "ISO 3166 alpha-2, ZZ when unknown" },
+        "kind": { "enum": ["truck", "trailer", null], "description": "truck or trailer, null while not known; a trailer is never offered as a truck location" },
         "carrier": {
           "oneOf": [
             { "type": "null" },
