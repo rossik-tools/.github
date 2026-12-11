@@ -6,7 +6,7 @@ deploy time), and its CI fails when the copy differs from this file.
 
 | Module | Copy | Test copy |
 |---|---|---|
-| tickets, it-inventory, pricing, logix | `src/lib/access.server.ts` | `src/lib/access.server.test.ts` |
+| tickets, it-inventory, pricing, logix, kiosk | `src/lib/access.server.ts` | `src/lib/access.server.test.ts` |
 | route-planner, pdf-tools, learn | `server/access.ts` | none (vitest repos) |
 | timekeeping | `src/access.ts` | none |
 
